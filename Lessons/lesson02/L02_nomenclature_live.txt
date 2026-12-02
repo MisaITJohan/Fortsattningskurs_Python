@@ -5,15 +5,15 @@ IDE
 	Integrated Development Environment
 	Integrerad Utvecklingsmiljö
 	I grundkursen använde vi oss av IDLE.
-	EN IDE är som en textredigerare men har extra funktionalitet.
-	Pycharm är en IDE.
+	En IDE är som en textredigerare men har extra funktionalitet.
+	PyCharm är en IDE.
 
 
 Virtuell miljö / Virtual environment
 
 	En "lokal" Python-installation. Det är rekommenderat att ha en virtuell
-		miljö per "projekt". Oftast döps mappen där miljön ligger till env, venv,
-		.env eller .venv.
+		miljö per "projekt". Oftast döps mappen där miljön ligger till
+		env, venv, .env, .venv
 
 
 Tester
@@ -28,7 +28,7 @@ Hjälpfunktioner / Helper functions
 	Kortare funktioner som gör en specifik sak.
 		T.ex:
 			En funktion som tar emot en sträng och returnerar en ny sträng där
-				alla bokstäver har gjorts om till versaler och alla specialtecken
+				alla bokstäver har gjort om till versaler och alla specialtecken
 				tagits bort.
 			En funktion som kontrollerar att det som skickas in uppfyller ett
 				specifikt villkor.
@@ -40,13 +40,13 @@ Hjälpmetoder / Helper methods / Skyddade metoder
 	Dessa kallas ibland för "privata metoder" då det i andra programmeringsspråk
 		kan gå att låsa dem för användning endast inom samma klass. I Python går
 		det inte att göra detta.
-	Istället för at göra metoder privata så används ett särskilt sätt att
-		namnge dem: prefixet _ (understreck)
+	Istället för att göra metoder privata så används ett särskilt sätt att
+		namnge dem: prefixet _ (understreck).
 			T.ex:
 				def _normalize(self, text): ...
 
 
-MVC-modellen / MVC model
+MVC-modellen / MVC-model
 
 	Står för Model-View-Controller.
 	Ett sätt att designa program där logik och visning av data separeras.
@@ -54,31 +54,31 @@ MVC-modellen / MVC model
 		förbättra senare.
 
 
-Modellklasser / Model classes
+Modelklasser / Model classes
 
 	Klasser som hanterar logik och lagrar data.
 	T.ex:
 		class User: ...
 
 
-Viewklasser (Vyklasser) / View Classes
+Viewklasser (Vyklasser) / View classes
 
 	Klasser som hanterar de delar av ett program som är synliga för en användare.
 	T.ex:
 		class UserView: ...
 
 
-Controllerklasser (Kontrollklasser) / Controller classes
+Controllerklasser (Kontrollklasser) / Controllerar classes
 
 	Klasser som kopplar ihop modellklasser och vyklasser.
 
 
-Typannoteringar / Type hints
+Typannotering / Type annotations (Type hints)
 
 	Ett sätt att tala om för Python (och därmed andra programmerare) vilken
 		datatyp en variabel, parameter eller returvärde förväntas ha.
-	Detta gör koden mer lättläst och hjälper din IDE att varna för fel.
-	När koden faktiskt körs, så ignoreras alla annoteringar.
+	Detta gör koden mer lättläslig och hjälper din IDE att varna för fel.
+	När koden faktiskt körs så ignoreras alla annoteringar.
 	Annoteringar skrivs med ett kolon efter en variabel och pil (->) för
 		returvärden.
 		T.ex:

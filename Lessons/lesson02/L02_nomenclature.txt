@@ -28,7 +28,7 @@ Hjälpfunktioner / Helper functions
 	Kortare funktioner som gör en specifik sak.
 		T.ex:
 			En funktion som tar emot en sträng och returnerar en ny sträng där
-				alla bokstäver har gjorts till versaler och alla specialtecken
+				alla bokstäver har gjorts om till versaler och alla specialtecken
 				tagits bort.
 			En funktion som kontrollerar att det som skickas in uppfyller ett
 				specifikt villkor.
@@ -43,7 +43,7 @@ Hjälpmetoder / Helper methods / Skyddade metoder
 	Istället för att göra metoder privata så används ett särskilt sätt att
 		namnge dem: prefixet _ (understreck).
 			T.ex:
-				def _normalize(self, text)
+				def _normalize(self, text): ...
 
 
 MVC-modellen / MVC model
@@ -55,33 +55,35 @@ MVC-modellen / MVC model
 
 
 Modellklasser / Model classes
-	
+
 	Klasser som hanterar logik och lagrar data.
+	T.ex:
+		class User: ...
 
 
 Viewklasser (Vyklasser) / View classes
 
 	Klasser som hanterar de delar av ett program som är synliga för en användare.
 	T.ex:
-		class UserView:
+		class UserView: ...
 
 
 Controllerklasser (Kontrollklasser) / Controller classes
 
-	Klasser som kopplar ihop modellklasser och viewklasser.
+	Klasser som kopplar ihop modellklasser och vyklasser.
 
 
 Typannoteringar / Type hints
 
-	Ett sätt att tala om för Python (och andra programmerare) vilken
+	Ett sätt att tala om för Python (och därmed andra programmerare) vilken
 		datatyp en variabel, parameter eller returvärde förväntas ha.
 	Detta gör koden mer lättläst och hjälper din IDE att varna för fel.
+	När koden faktiskt körs, så ignoreras alla annoteringar.
 	Annoteringar skrivs med ett kolon efter en variabel och pil (->) för
 		returvärden.
 		T.ex:
 			name: str = ""
-			def greet(name: str) -> str:
-
+			def greet(name: str) -> str: ...
 
 Se exempel L02_example01_program_structure.py, L02_example02_type_hints.py och
 	L02_example03_type_hints_collections.py.

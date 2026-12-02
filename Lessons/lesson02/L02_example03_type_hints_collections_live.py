@@ -1,6 +1,6 @@
 # Exempel på hur man använder typannoteringar med samlingar som listor och set.
 
-# 1. Listor och tuples
+# Listor och tuples
 # Vi talar om att possible_words ska vara en lista.
 possible_words: list = ["apa", "banan", "citron"]
 
@@ -14,7 +14,7 @@ possible_words: list[str | float] = ["apa", "banan", "citron"]
 possible_word_tuple : tuple[str, ...] = ("apa", "banan", "citron")
 
 
-# 2. Funktioner med samlingar
+# Funktioner med samlingar
 # Här anger vi att funktionen tar emot en sträng och ett set som måste
 #   innehålla strängar och att den returnerar en boolean.
 def is_word_guessed(secret_word: str, guesses: set[str]) -> bool:
