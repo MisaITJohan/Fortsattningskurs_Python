@@ -11,7 +11,7 @@ possible_words: list[str | float] = ["apa", "banan", "citron"]
 
 # tuple[str,...] anger str-typen för varje element och ... anger att tupeln kan
 #   ha hur många värden som helst, även noll.
-possible_word_tuple : tuple[str, ...] = ("apa", "banan", "citron")
+possible_word_tuple: tuple[str, ...] = ("apa", "banan", "citron")
 
 
 # Funktioner med samlingar

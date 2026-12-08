@@ -17,7 +17,7 @@ import random
 # Vi samlar våra konstanter här för att göra det lättare att konfigurera.
 DEFAULT_MAX_INCORRECT_GUESSES: int = 5
 
-POSSIBLE_WORDS: tuple = (
+POSSIBLE_WORDS: tuple[str, ...] = (
     "apa",
     "banan",
     "cacao",
@@ -28,23 +28,24 @@ POSSIBLE_WORDS: tuple = (
 
 # Model-klassen hanterar spelets data och logik.
 class HangmanModel:
+    """En klass som hanterar spellogiken samt lagrar information om spelstatus."""
 
     def __init__(self,max_incorrect_guesses: int = DEFAULT_MAX_INCORRECT_GUESSES) -> None:
         self.max_incorrect_guesses: int = max_incorrect_guesses
         self.incorrect_guesses_count: int = 0
         self.secret_word: str = ""
-        self.guessed_letters: set = set()
+        self.guessed_letters: set[str] = set()
         self.current_guess: str = ""
         self.get_word_to_guess()
 
-    def setup(self) -> None:
+    def _setup(self) -> None:
         # Här borde vissa delar av .__init__() ligga för att korta ned
         #   den metoden. Detta kan också användas för att nollställa
         #   spelet.
         pass
 
     def get_word_to_guess(self) -> None:
-        self.secret_word = random.choice(POSSIBLE_WORDS)
+        self.secret_word: str = random.choice(POSSIBLE_WORDS)
 
     def check_guess(self) -> bool:
         if self.current_guess in self.secret_word:
@@ -68,7 +69,7 @@ class HangmanModel:
 class HangmanView:
     """En klass som hanterar de synliga delarna av spelet, det som kallas för
     "vyn".
-    Vyn ska inte behöva veta något om modellen."""
+    Vyn ska inte behöva veta någonting om modellen."""
 
     def display_current_state(self, model: HangmanModel) -> None:
         print("Det hemliga ordet är", len(model.secret_word), "tecken långt.")
@@ -83,10 +84,10 @@ class HangmanView:
         return guess
 
     def display_correct_guess(self, letter: str) -> None:
-        print("\n", letter, " finns i det hemliga ordet.\n", sep="")
+        print("\n", letter, " finns i det hemliga ordet.", sep="")
 
     def display_incorrect_guess(self, letter: str) -> None:
-        print("\n", letter, " finns inte i det hemliga ordet.\n", sep="")
+        print("\n", letter, " finns inte i det hemliga ordet.", sep="")
 
     def display_game_won(self) -> None:
         print("Du vann!")
@@ -124,8 +125,8 @@ class HangmanController:
         self.model.current_guess = guess
 
     def _evaluate_guess(self) -> None:
-        check_correct: bool = self.model.check_guess()
-        if check_correct is True:
+        guess_is_correct: bool = self.model.check_guess()
+        if guess_is_correct is True:
             self._correct_guess()
         else:
             self._incorrect_guess()
@@ -146,12 +147,12 @@ class HangmanController:
     def end_game(self) -> None:
         self.view.display_secret(self.model.secret_word)
         # Att avsluta ett program på det här sättet är inte rekommenderat, men
-        #   tills att vi kollat närmare på "Flödeskontroll i Praktiken" så
-        #   använder vi funktionen quit().
+        #   tills vi kollat närmare på "Flödeskontroll i Praktiken" så använder
+        #   vi funktionen quit().
         quit()
 
 
-def main()-> None:
+def main() -> None:
     controller: HangmanController = HangmanController()
 
 if __name__ == "__main__":

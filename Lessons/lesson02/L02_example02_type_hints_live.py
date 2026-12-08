@@ -5,7 +5,7 @@
 #   fel att uppstå genom att förhindra att man använder fel datatyper.
 
 # Variabler
-# Man kan ange vilken typ en variabel förväntas ha genom att anvädna ett kolon.
+# Man kan ange vilken typ en variabel förväntas ha genom att använda ett kolon.
 age: int = 25
 name: str = "Anna"
 is_student: bool = True
@@ -17,6 +17,7 @@ is_student: bool = True
 def create_greeting(user_name: str, user_age: int) -> str:
     """Skapar en hälsningsfras för en användare."""
     return "Hej " + user_name + "! Du är " + str(user_age) + " år gammal."
+
 
 print(create_greeting("Johan", 37))
 
@@ -49,7 +50,7 @@ print(message)
 # Notera att my_product har annoterats med Product som vi skapade ovan.
 my_product: Product = Product("Kaffe", 45.5)
 
-# Beräknar rabetterat pris
+# Beräknar rabatterat pris
 new_price: float = my_product.get_discounted_price(10.0)
 
 print("Det nya priset för", my_product.name, "är", new_price, "kr.")
@@ -57,7 +58,7 @@ print("Det nya priset för", my_product.name, "är", new_price, "kr.")
 
 # Alternativa typer med |
 # Ett lodrätt streck betyder "eller" i en typannotering. Typen str | None
-#   betyder att variabeln antigen är en sträng eller None. None betyder här
+#   betyder att variabeln antingen är en sträng eller None. None betyder här
 #   att det inte finns någon hälsning att returnera.
 # Syntaxen kräver Python 3.10 eller senare.
 #   Tidigare behövde man använda Union[str, None] istället för str | None
