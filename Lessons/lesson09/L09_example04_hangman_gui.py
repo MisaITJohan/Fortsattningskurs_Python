@@ -72,11 +72,11 @@ class HangmanGameGUI:
         # Game state variables 
         self.possible_words = None
         self.allowed_guesses = allowed_guesses
-        self.incorrect_guesses_made = 0
         self.word_to_guess = ""
         self.guessed_letters = set()
         self.current_guess = ""
         self.game_finished = False
+        self.incorrect_guesses_made = 0
 
         # Create widgets first so the wordlist label exists when fetch_words is called
         self.create_widgets()
@@ -282,9 +282,7 @@ class HangmanGameGUI:
         except (FileNotFoundError, IOError):
             return None
 
-    def setup(self):
-        """Reset and start a new game"""
-        # Reset game state
+    def _setup(self):
         self.game_finished = False
         self.incorrect_guesses_made = 0
         self.guessed_letters.clear()
@@ -298,6 +296,9 @@ class HangmanGameGUI:
         self.guess_entry.delete(0, tk.END)
         self.guess_entry.focus()
 
+    def setup(self):
+        self._setup()
+
     def _update_all_displays(self):
         """Update all display elements at once"""
         self.update_word_length_label()
@@ -308,7 +309,7 @@ class HangmanGameGUI:
 
     def get_word_to_guess(self):
         """Choose a random word from the available words"""
-        self.word_to_guess = random.choice(self.possible_words).lower()
+        self.word_to_guess: str = random.choice(self.possible_words).lower()
 
     def update_word_length_label(self):
         """Update the label showing word length"""

@@ -14,7 +14,7 @@ POSSIBLE_WORDS: tuple[str, ...] = (
     "cacao",
     "dans",
     "elefant",
-    )
+)
 
 
 # Model-klassen hanterar spelets data och logik.
@@ -30,22 +30,23 @@ class HangmanModel:
         else:
             self.possible_words: Iterable[str] = possible_words
         self.max_incorrect_guesses: int = max_incorrect_guesses
-        self.incorrect_guesses_count: int = 0
         self.secret_word: str = ""
         self.guessed_letters: set[str] = set()
         self.current_guess: str = ""
-        self.game_is_finished: bool = False
+        self._setup()
 
-    def setup(self) -> None:
+    def _setup(self) -> None:
         self.game_is_finished: bool = False
         self.incorrect_guesses_count: int = 0
         self.get_word_to_guess()
         if len(self.guessed_letters) > 0:
-        #if self.guessed_letters:
             self.guessed_letters.clear()
 
+    def setup(self) -> None:
+        self._setup()
+
     def get_word_to_guess(self) -> None:
-        self.secret_word = random.choice(self.possible_words)
+        self.secret_word: str = random.choice(self.possible_words)
 
     def check_guess(self) -> bool:
         return self.current_guess in self.secret_word
@@ -65,7 +66,7 @@ class HangmanModel:
         return self.max_incorrect_guesses - self.incorrect_guesses_count
 
 
-# View-klassen hanterar allt som visas för spelaren och hämtar input
+# View-klassen hanterar allt som visas för spelaren och hanterar input
 class HangmanView:
     """En klass som hanterar de synliga delarna av spelet, det som kallas för
     "vyn".
@@ -90,10 +91,10 @@ class HangmanView:
         return guess
 
     def display_correct_guess(self, letter: str) -> None:
-        print("\n", letter, " finns i det hemliga ordet.\n", sep="")
+        print("\n", letter, " finns i det hemliga ordet.", sep="")
 
     def display_incorrect_guess(self, letter: str) -> None:
-        print("\n", letter, " finns inte i det hemliga ordet.\n", sep="")
+        print("\n", letter, " finns inte i det hemliga ordet.", sep="")
 
     def display_game_won(self) -> None:
         print("Du vann!")
@@ -114,7 +115,6 @@ class HangmanController:
     def __init__(self) -> None:
         self.model: HangmanModel = HangmanModel()
         self.view: HangmanView = HangmanView()
-        self.model.setup()
 
     def game_loop(self) -> None:
         while not self.model.game_is_finished:
@@ -141,8 +141,8 @@ class HangmanController:
         self.model.current_guess = guess
 
     def _evaluate_guess(self) -> None:
-        check_correct: bool = self.model.check_guess()
-        if check_correct is True:
+        guess_is_correct: bool = self.model.check_guess()
+        if guess_is_correct is True:
             self._correct_guess()
         else:
             self._incorrect_guess()
@@ -171,10 +171,10 @@ class HangmanController:
 def main() -> None:
     controller: HangmanController = HangmanController()
     while True:
-        controller.reset_model()
         controller.game_loop()
         if not controller.view.ask_play_again():
             break
+        controller.reset_model()
 
 
 if __name__ == "__main__":

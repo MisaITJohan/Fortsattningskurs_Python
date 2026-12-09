@@ -72,19 +72,23 @@ class HangmanModel:
     def __init__(self, max_incorrect_guesses=DEFAULT_MAX_INCORRECT_GUESSES):
         self.possible_words = None
         self.max_incorrect_guesses = max_incorrect_guesses
-        self.incorrect_guesses_count = 0
         self.secret_word = ""
         self.guessed_letters = set()
         self.current_guess = ""
-        self.game_finished = False
         self.custom_list_path = ""
+        # Vi väntar med att starta omgången tills controllern anropar setup().
+        self._setup(start_game=False)
 
-    def setup(self):
+    def _setup(self, start_game=True):
         self.game_finished = False
         self.incorrect_guesses_count = 0
-        self.get_word_to_guess()
-        if len(self.guessed_letters) > 0:
-            self.guessed_letters.clear()
+        if start_game:
+            self.get_word_to_guess()
+            if len(self.guessed_letters) > 0:
+                self.guessed_letters.clear()
+
+    def setup(self):
+        self._setup()
 
     def load_words_from_file(self, target_path=None):
         if target_path is None and not self.custom_list_path:
@@ -107,7 +111,7 @@ class HangmanModel:
             return file_to_open, False
 
     def get_word_to_guess(self):
-        self.secret_word = random.choice(self.possible_words).lower()
+        self.secret_word: str = random.choice(self.possible_words).lower()
 
     def check_guess(self):
         return self.current_guess in self.secret_word
@@ -523,8 +527,8 @@ class HangmanController:
         self.model.current_guess = guess
 
     def _evaluate_guess(self):
-        check_correct = self.model.check_guess()
-        if check_correct:
+        guess_is_correct = self.model.check_guess()
+        if guess_is_correct:
             self._correct_guess()
         else:
             self._incorrect_guess()

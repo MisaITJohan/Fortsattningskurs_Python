@@ -55,6 +55,37 @@ class TestHangmanGUI(unittest.TestCase):
         # Kontrollera att displayen visar rätt antal understreck med mellanslag.
         self.assertEqual(self.game.word_display.cget("text"), "_ _ _ _ _ _")
 
+    def test_setup_resets_state_and_new_game_button_refreshes_ui(self):
+        """Kontrollerar upprepade återställningar och den publika knappkopplingen."""
+        guessed_letters = self.game.guessed_letters
+        self.game.guessed_letters.add("p")
+        self.game.incorrect_guesses_made = 2
+        self.game.game_finished = True
+        self.game.current_guess = "x"
+        self.game.guess_entry.insert(0, "x")
+
+        with patch("random.choice", side_effect=["python", "python"]):
+            self.game.setup()
+            self._assert_reset_state(guessed_letters)
+
+            self.game.guessed_letters.add("x")
+            self.game.incorrect_guesses_made = 3
+            self.game.game_finished = True
+            self.game.new_game_button.invoke()
+            self._assert_reset_state(guessed_letters)
+
+    def _assert_reset_state(self, guessed_letters):
+        self.assertIs(self.game.guessed_letters, guessed_letters)
+        self.assertEqual(self.game.guessed_letters, set())
+        self.assertEqual(self.game.incorrect_guesses_made, 0)
+        self.assertFalse(self.game.game_finished)
+        self.assertEqual(self.game.current_guess, "x")
+        self.assertEqual(self.game.word_display.cget("text"), "_ _ _ _ _ _")
+        self.assertEqual(self.game.guesses_left_label.cget("text"), "Du har 5 gissningar kvar.")
+        self.assertEqual(self.game.guessed_letters_label.cget("text"), "Du har inte gissat några bokstäver än.")
+        self.assertEqual(self.game.message_label.cget("text"), "Nytt spel har startat!")
+        self.assertEqual(self.game.guess_entry.get(), "")
+
     def test_correct_guess(self):
         """Testar vad som händer vid en korrekt gissning."""
         # Vi simulerar att användaren skriver in 'p' i textfältet.
