@@ -1,18 +1,27 @@
-Denna fil inkluderar även förklaring för denna och de följande två övningarna för den här veckan.
-
-Förklaring:
-	- För den första övningen ska ni utgå ifrån den hangman_before_W07.py som jag laddat upp i
-	Discord eller den som ligger
-		i exercises07 på Github, de är identiska.
-
-	- För resterande övningar så ska ni utgå från den versionen av hangman som ni skapat i den förra övningen.
-		T.ex. om ni håller på med den fjärde övningen ska ni utgå från den version av hangman som ni skrev i övning
-		nummer tre.
-
-	- Ni kan använda samma fil för att lösa varje uppgift eller göra en ny kopia
-		för varje, det bestämmer ni själva.
-
 Övningen:
 
-	- Skriv om metoden HangmanModel.load_words_from_file() så att den använder try-except istället för
-		att kontrollera om filen existerar innan den öppnas.
+	- Skriv om HangmanModel så att den inte längre tar emot en ordlista som argument vid skapandet av
+		en instans.
+
+	- Istället ska programmet anropa HangmanModel.load_words_from_file().
+
+	- När programmet startar så ska användaren få frågan om hen vill använda
+		standardlistan eller om användaren vill skriva in namnet på en fil som innehåller en ordlista.
+		Användarinput ska hämtas via HangmanView.
+
+	- Om användaren vill skriva in ett namn så ska ett filnamn/en sökväg hämtas från användaren och sen skickas
+		med i anropet till .load_words_from_file().
+
+	- Om användaren meddelar att hen inte vill skriva in något så ska .load_words_from_file()
+	anropas
+	 utan argument.
+
+
+	- Förslagsvis så kan denna funktionalitet läggas i en ny metod i HangmanController
+		då vi vill kunna byta ordlista utan att behöva starta om programmet.
+
+	EXTRA:
+	- Alternativt, för bättre användarvänlighet, kan allt detta läggas in i .game_loop() och
+		HangmanModel.load_words_from_file() uppgraderas med extra funktionalitet:
+			- Om användaren redan laddat in en egen ordlista så är det den ordlistan som laddas istället för
+				standardlistan om inget argument skickas till .load_words_from_file().

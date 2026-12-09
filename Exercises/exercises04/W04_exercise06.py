@@ -1,24 +1,15 @@
-# Här är en länk till dokumentationen för sträng-metoder:
-#
-# https://docs.python.org/3/library/stdtypes.html#string-methods
-
-# Övningen:
-
-# Leta rätt på en strängmetod som fungerar som den metod du använde i övning
-# W04_exercise05.py, men med högerställd text istället för centrerad.
-
-#   Ersätt 'METOD' med namnet på metoden i följande kod:
-buns = "kanelbullar innehåller kanel"
-print(buns.METOD(50))
-print(buns.METOD(50, '_'))
-
-# Fråga:
-#   Vilken metod är det som passar?
-# Svar:
-#
+#    Använd funktionen från förra övningen (W04_exercise05.py)
+#    i en list comprehension för att skapa en lista av alla udda tal
+#    mellan 0 och 100.
+#    Skriv sedan ut listan med udda tal.
+# = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 
 
-# Fråga:
-#   Vad blir resultatet (vad skrivs ut)?
-# Svar:
-#
+
+# Kopiera din funktion från förra övningen och klistra in den härunder.
+def din_funktion():
+    pass
+
+
+# Ledtråd: if-biten av en comprehension kommer sist. För vissa hjälper det
+#   att tänka på hur man skulle skriva i en engelsk mening.

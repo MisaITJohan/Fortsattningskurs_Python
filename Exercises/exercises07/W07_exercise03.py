@@ -1,20 +1,23 @@
-# Skriv om nedanstående kod så att den
-# inte kontrollerar i förväg om den
-# angivna filen existerar utan i stället
-# fångar felet (Exception) som uppstår om
-# filen inte existerar.
+# Denna övning består av flera delar men alla går ut på samma sak:
+#   Att använda sig av modulen pathlib för att förenkla kod.
 #
-# TIPS:
-#   Tänk på vilken typ av Exception du behöver fånga.
-
-import pathlib
-
-test_file = "testfile.txt"
-path = pathlib.Path(test_file)
-if path.is_file():
-    print(f"Filen {test_file} existerar och innehåller nedanstående text")
-    print("\t" + path.read_text())
-
-else:
-    print(f"Skapar filen {test_file}")
-    path.write_text("Det här är innehållet i filen test_file.txt")
+# Uppgiften:
+#
+#   - Kopiera in koden från de två första övningarna till denna fil.
+#
+#   - Ändra koden så att du använder pathlib så mycket som möjligt.
+#
+#   - Dokumentationen för pathlib kan du hitta genom att skriva
+#
+#           import pathlib
+#           help(pathlib)
+#
+#       i ett interaktivt skal (t.ex. IDLE Shell eller Python-konsolen i Pycharm)
+#       eller genom att läsa igenom
+#       https://docs.python.org/3/library/pathlib.html
+#
+#
+#   TIPS: Det går att läsa och skriva text utan att behöva använda open() om man
+#       använder pathlib. Följ länken nedan för att komma till den delen av
+#       dokumentationen.
+#       https://docs.python.org/3/library/pathlib.html#reading-and-writing-files

@@ -1,6 +1,16 @@
-# Denna vecka uppdaterar vi vårt program att ha ett bättre programflöde.
-# Vi lägger till möjligheten att spela spelet flera gånger utan att behöva
-#   starta om hela programmet.
+# Första versionen av vårt spel kommer vara simplistiskt men fortfarande ett
+#   fungerande program. Under kommande veckor kommer vi lägga till mer
+#   funktionalitet, göra det mer användarvänligt samt förbättra programmets
+#   flöde.
+#
+# Vi använder MVC-mönstret (Model-View-Controller) för att dela upp koden
+#   i tre delar:
+# Model:
+#   Spelets data och logik (det hemliga ordet, gissningar).
+# View:
+#   Allt som visas för spelaren (utskrifter och inmatning).
+# Controller:
+#   Kopplar ihop Model och View, styr spelets flöde.
 
 import random
 from typing import Iterable
@@ -24,7 +34,7 @@ class HangmanModel:
     def __init__(self,
                  possible_words: Iterable[str] | None = None,
                  max_incorrect_guesses: int = DEFAULT_MAX_INCORRECT_GUESSES,
-    ) -> None:
+        ) -> None:
         if possible_words is None:
             self.possible_words: Iterable[str] = POSSIBLE_WORDS
         else:
@@ -34,10 +44,8 @@ class HangmanModel:
         self.secret_word: str = ""
         self.guessed_letters: set[str] = set()
         self.current_guess: str = ""
-        self.game_is_finished: bool = False
 
     def setup(self) -> None:
-        self.game_is_finished: bool = False
         self.incorrect_guesses_count: int = 0
         self.get_word_to_guess()
         if len(self.guessed_letters) > 0:
@@ -61,9 +69,6 @@ class HangmanModel:
             return True
         return False
 
-    def guesses_remaining(self) -> int:
-        return self.max_incorrect_guesses - self.incorrect_guesses_count
-
 
 # View-klassen hanterar allt som visas för spelaren och hämtar input
 class HangmanView:
@@ -71,22 +76,17 @@ class HangmanView:
     "vyn".
     Vyn ska inte behöva veta någonting om modellen."""
 
-    def display_current_state(self,
-                              word_length: int,
-                              guessed_letters: set[str],
-                              incorrect_guesses_count: int,
-                              guesses_remaining: int,
-    ) -> None:
-        print("Det hemliga ordet är", word_length, "tecken långt.")
-        if len(guessed_letters) > 0:
+    def display_current_state(self, model: HangmanModel) -> None:
+        print("Det hemliga ordet är", len(model.secret_word), "tecken långt.")
+        if len(model.guessed_letters) > 0:
             print("Du har gissat dessa bokstäver:",
-                  *sorted(guessed_letters))
-            print("Du har gissat fel", incorrect_guesses_count, "gånger.")
-        print("Du har", guesses_remaining, "gissningar kvar.")
+                  *sorted(model.guessed_letters))
+            print("Du har gissat fel", model.incorrect_guesses_count, "gånger.")
+        print("Du har", model.max_incorrect_guesses - model.incorrect_guesses_count,
+              "gissningar kvar.")
 
     def get_guess(self) -> str:
-        guess: str = input(
-            "Gissa en bokstav eller lämna tomt för att avsluta spelet: ")
+        guess: str = input("Gissa en bokstav: ")
         return guess
 
     def display_correct_guess(self, letter: str) -> None:
@@ -103,9 +103,9 @@ class HangmanView:
 
     def display_secret(self, secret_word: str) -> None:
         print("Det hemliga ordet var", secret_word)
-
-    def ask_play_again(self) -> str:
-        return input("Vill du köra igen? Lämna blankt om du vill avsluta.\n>>>")
+        # För att ge oss en chans att se ordet så lägger vi in en input() vars
+        #   enda syfte är att pausa programmet.
+        input("Tryck enter för att avsluta.")
 
 
 # Controller-klassen kopplar ihop Model och View och styr spelets flöde.
@@ -115,26 +115,17 @@ class HangmanController:
         self.model: HangmanModel = HangmanModel()
         self.view: HangmanView = HangmanView()
         self.model.setup()
+        self.play_turn()
 
-    def game_loop(self) -> None:
-        while not self.model.game_is_finished:
-            self.view.display_current_state(
-                len(self.model.secret_word),
-                self.model.guessed_letters,
-                self.model.incorrect_guesses_count,
-                self.model.guesses_remaining(),
-            )
-            self._make_guess()
+    def play_turn(self) -> None:
+        self.view.display_current_state(self.model)
+        self._make_guess()
 
     def _make_guess(self) -> None:
-        guess: str = ""
-        while guess in self.model.guessed_letters or len(guess) != 1:
-            guess = self.view.get_guess()
-            if not guess:
-                self.model.game_is_finished = True
-                return
+        guess: str = self.view.get_guess()
         self._register_guess(guess)
         self._evaluate_guess()
+        self.play_turn()
 
     def _register_guess(self, guess: str) -> None:
         self.model.guessed_letters.add(guess)
@@ -162,20 +153,14 @@ class HangmanController:
 
     def end_game(self) -> None:
         self.view.display_secret(self.model.secret_word)
-        self.model.game_is_finished = True
-
-    def reset_model(self) -> None:
-        self.model.setup()
+        # Att avsluta ett program på det här sättet är inte rekommenderat, men
+        #   tills vi kollat närmare på "Flödeskontroll i Praktiken" så använder
+        #   vi funktionen quit().
+        quit()
 
 
 def main() -> None:
     controller: HangmanController = HangmanController()
-    while True:
-        controller.reset_model()
-        controller.game_loop()
-        if not controller.view.ask_play_again():
-            break
-
 
 if __name__ == "__main__":
     main()

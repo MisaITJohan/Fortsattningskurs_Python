@@ -1,14 +1,19 @@
-# Övning 1: Skapa ett grundläggande fönster
+# Komplettera koden nedan så att när användaren
+# trycker CTRL-C (och därmed genererar ett KeyboardInterrupt-exception)
+# så fångas detta och kör kod som ber användaren bekräfta att den vill
+# avsluta programmet.
+# Koden ska dock fortfarande fånga alla andra exceptions.
 #
-# Skapa ett Python-skript som:
-# 1. Importerar tkinter som tk.
-# 2. Skapar ett huvudfönster (root).
-# 3. Ger fönstret titeln "Min första GUI-app".
-# 4. Sätter fönstrets storlek till 400x200 pixlar.
-# 5. Lägger till en Label med texten "Välkommen till kursens första GUI-övning!".
-# 6. Placerar Labeln i fönstret med .pack().
-# 7. Startar mainloop().
+# Om användarens svar börjar på "j" (eller "y" om man
+# föredrar engelska) ska programmet avslutas.
 
-import tkinter as tk
+# Ledtråd: Endast KeyboardInterrupt ska fångas av den bit som du lägger till.
 
-# Skriv din kod här nedanför
+# Ledtråd: Kontrollen av användarens svar kan t.ex. lösas med en metod i str.
+
+while True:
+    try:
+        x = input("Skriv in ett värde som ska skrivas ut: ")
+        print(x)
+    except:
+        print("Fångade ett fel! Hurra!")

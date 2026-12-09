@@ -1,4 +1,5 @@
-# Denna version innehåller ändringarna från Workshop 07.
+# Denna vecka uppdaterar vi .load_words_from_file() till att använda pathlib
+# samt skapar en placeholder för en mer visuell upplevelse när man spelar.
 from pathlib import Path
 import random
 
@@ -41,17 +42,19 @@ class HangmanModel:
         elif target_path:
             self.custom_list_path = target_path
 
-        file_to_open = Path(target_path)
+        file_to_check = Path(target_path)
 
-        try:
-            self.possible_words = file_to_open.read_text(encoding="utf-8").splitlines()
-            return file_to_open, True
-        except FileNotFoundError:
+        if not file_to_check.exists():
             if not self.custom_list_path:
                 file_to_open = Path("wordlist.txt")
             else:
                 file_to_open = Path(self.custom_list_path)
             return file_to_open, False
+        else:
+            file_to_open = file_to_check
+
+        self.possible_words = file_to_open.read_text(encoding="utf-8").splitlines()
+        return file_to_open, True
 
     def get_word_to_guess(self) -> None:
         self.secret_word: str = random.choice(self.possible_words).lower()

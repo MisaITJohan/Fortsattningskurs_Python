@@ -1,17 +1,59 @@
 Nomenklatur för lektion 4:
 
-Placeholder / Platshållare:
+List comprehension:
 
-	Någonting som meddelar att "här ska det vara något".
-	Placeholders används t.ex. när något inte är färdigt men man vill
-		fortfarande reservera den ytan som det kommer ta upp när det är klart.
-	Vi har använt oss av Pythons "pass" lite tidigare, det är en form av
-		placeholder.
+	En term som saknar ordentlig svensk översättning. Direkt översatt blir det
+		"listförståelse" men det är nonsens.
+	Jag har sett termen "listbyggare" användas, men jag kommer att använda
+		termen comprehension.
+	Man kan även ha "set comprehension" och "dict comprehension", de fungerar
+		i grunden likadant men resulterar i set respektive dict.
+	Vad det är går vi igenom strax.
+
+Operator:
+
+	Tecken och ord som betyder något matematiskt (eller logiskt).
+	Python tolkar dessa enligt samma prioritetsordning som man använder i
+		matematiken (och logiken).
+	T.ex:
+		+ är en operator som betyder "addera" eller "konkatenera"
+
+		- är en operator som betyder "subtrahera" eller "dra ifrån"
+
+		< är en operator som betyder "jämför om det till vänster är mindre än
+			det till höger"
+
+		== är en operator som betyder "jämför om det till vänster är likvärdigt
+			med det som står till höger"
+
+		= är en operator som betyder "tilldela namnet till vänster det värde som
+			är till höger"
+
+		is är en operator som kollar om det till vänster är exakt samma objekt som
+			det till höger
+
+		() är operatorer som meddelar prioritet
+			(1 + 2) * 2 och 1 + 2 * 2 ger olika resultat på grund av prioritering
 
 
-Whitespace:
+	En intressant sak man kan göra är att ändra hur objekt reagerar på operatorer
+		genom att använda sig av särskilda metoder.
+	t.ex:
+		.__add__(), .__gt__() och .__mul__()
 
-	Alla tecken som ser ut att vara "tomma". I Python är det dessa tecken:
-		space, tab, linefeed, return, formfeed, och vertical tab.
-	Man kallar det Whitespace för att på t.ex. ett papper så är dessa tecken
-		ett vitt utrymme.
+Jämförelseoperator
+
+	En operator som jämför om två saker uppfyller ett särskilt krav. Vilket
+		krav detta är beror på vilken operator man använder. Om kravet stämmer
+		så får man tillbaka ett "True", annars får man "False".
+	De som vi använde under grundkursen var ==, <, >, <=, >= och !=.
+
+Truthy och Falsy
+
+	Värden som tolkas som "True" av Python är "Truthy" och värden som tolkas som
+		"False" är "Falsy".
+	T.ex:
+		En lista som innehåller element tolkas som True medans en tom lista
+			tolkas som False. Det gäller även om listan bara innehåller värden
+			som är Falsy. Detta gäller för de flesta samlingar (alla inbyggda är
+			så).

@@ -1,24 +1,16 @@
-# Här är en länk till dokumentationen för sträng-metoder:
-#
-# https://docs.python.org/3/library/stdtypes.html#string-methods
+# Svara först på frågorna och kör sen koden.
 
-# Övningen:
-
-# Leta rätt på en strängmetod som gör att
-#
-#       - första bokstaven i varje ord i strängen görs om till versaler
-#       - övriga bokstäver görs om till gemener
-#
-#       Använd sedan metoden på strängvariablerna i förra uppgiften (kopiera
-#       in dem i denna fil).
-
-# Fråga:
-#   Vilken metod är det som passar?
+# Vad skrivs ut när följande kod körs?
 # Svar:
-#
+
+p = True
+q = False
+r = False
+print(p or q and r)
 
 
-# Fråga:
-#   Vad blir resultatet (vad skrivs ut)?
+# Ledtråd: Satsen är ekvivalent med: print(p or (q and r))
+
+# Vad skrivs ut om vi ändrar raden med print till:
+# print((p or q) and r)
 # Svar:
-#

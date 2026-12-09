@@ -1,10 +1,18 @@
-# Denna vecka uppdaterar vi .load_words_from_file() till att använda pathlib
-#   samt skapar en placeholder för en mer visuell upplevelse när man spelar.
-from pathlib import Path
+# Denna vecka gör vi inga ändringar i Hangman under lektionen.
+
 import random
+from typing import Iterable
 
 # Vi samlar våra konstanter här för att göra det lättare att konfigurera.
 DEFAULT_MAX_INCORRECT_GUESSES: int = 5
+
+POSSIBLE_WORDS: tuple[str, ...] = (
+    "apa",
+    "banan",
+    "cacao",
+    "dans",
+    "elefant",
+)
 
 
 # Model-klassen hanterar spelets data och logik.
@@ -12,11 +20,13 @@ class HangmanModel:
     """En klass som hanterar spellogiken samt lagrar information om spelstatus."""
 
     def __init__(self,
-                 wordlist_path: str | None = None,
+                 possible_words: Iterable[str] | None = None,
                  max_incorrect_guesses: int = DEFAULT_MAX_INCORRECT_GUESSES,
     ) -> None:
-        self.possible_words: list[str] | None = None
-        self.load_words_from_file(wordlist_path)
+        if possible_words is None:
+            self.possible_words: Iterable[str] = POSSIBLE_WORDS
+        else:
+            self.possible_words: Iterable[str] = possible_words
         self.max_incorrect_guesses: int = max_incorrect_guesses
         self.secret_word: str = ""
         self.guessed_letters: set[str] = set()
@@ -33,15 +43,8 @@ class HangmanModel:
     def setup(self) -> None:
         self._setup()
 
-    def load_words_from_file(self, target_path: str | None = None) -> None:
-        if target_path is None or not Path(target_path).exists():
-            target_path = Path("wordlist_creator/wordlist.txt")
-
-        with open(target_path, "r", encoding="utf-8") as file:
-            self.possible_words = [x.strip() for x in file.readlines()]
-
     def get_word_to_guess(self) -> None:
-        self.secret_word: str = random.choice(self.possible_words).lower()
+        self.secret_word: str = random.choice(self.possible_words)
 
     def check_guess(self) -> bool:
         return self.current_guess in self.secret_word
@@ -64,13 +67,6 @@ class HangmanModel:
         return sorted([x for x in self.guessed_letters
                        if x in self.secret_word])
 
-    def get_placeholder(self) -> str:
-        placeholder = self.secret_word
-        for char in placeholder:
-            if char not in self.guessed_letters:
-                placeholder = placeholder.replace(char, "_")
-        return placeholder
-
 
 # View-klassen hanterar allt som visas för spelaren och hanterar input
 class HangmanView:
@@ -83,30 +79,24 @@ class HangmanView:
                               guessed_letters: set[str],
                               incorrect_guesses_count: int,
                               guesses_remaining: int,
-                              correct_guesses: list[str] | None = None,
-                              placeholder: str | None = None,
+                              correct_guesses = None,
     ) -> None:
-        print(f"Det hemliga ordet är {word_length} tecken långt.")
+        print("Det hemliga ordet är", word_length, "tecken långt.")
         if len(guessed_letters) > 0:
             self.display_all_guesses(guessed_letters)
             if correct_guesses is not None:
                 self.display_correct_guesses(correct_guesses)
-            print(f"Du har gissat fel {incorrect_guesses_count} gånger.")
-        print(f"Du har {guesses_remaining} gissningar kvar.\n")
-        if placeholder is not None:
-            self.display_placeholder(placeholder)
+            print("Du har gissat fel", incorrect_guesses_count, "gånger.")
+        print("Du har", guesses_remaining, "gissningar kvar.\n")
 
-    def display_all_guesses(self, guessed_letters: set[str]) -> None:
+    def display_all_guesses(self, guessed_letters: Iterable[str]) -> None:
         print("Du har gissat dessa bokstäver:",
-              *sorted(guessed_letters))
+              *sorted(list(guessed_letters)))
 
-    def display_correct_guesses(self, correct_guesses: list[str]) -> None:
+    def display_correct_guesses(self, correct_guesses: Iterable[str]) -> None:
         if correct_guesses:
             print("Av de gissade bokstäverna finns dessa i det hemliga ordet:",
                   *correct_guesses)
-
-    def display_placeholder(self, placeholder: str) -> None:
-        print(f"Det hemliga ordet är: {placeholder}")
 
     def get_guess(self) -> str:
         guess: str = input(
@@ -114,10 +104,10 @@ class HangmanView:
         return guess
 
     def display_correct_guess(self, letter: str) -> None:
-        print(f"\n{letter} finns i det hemliga ordet.")
+        print("\n", letter, " finns i det hemliga ordet.", sep="")
 
     def display_incorrect_guess(self, letter: str) -> None:
-        print(f"\n{letter} finns inte i det hemliga ordet.")
+        print("\n", letter, " finns inte i det hemliga ordet.", sep="")
 
     def display_game_won(self) -> None:
         print("Du vann!")
@@ -126,7 +116,7 @@ class HangmanView:
         print("Game over!")
 
     def display_secret(self, secret_word: str) -> None:
-        print(f"Det hemliga ordet var {secret_word}")
+        print("Det hemliga ordet var", secret_word)
 
     def ask_play_again(self) -> str:
         return input("Vill du köra igen? Lämna blankt om du vill avsluta.\n>>>")
@@ -147,7 +137,6 @@ class HangmanController:
                 self.model.incorrect_guesses_count,
                 self.model.guesses_remaining(),
                 self.model.get_correct_guesses(),
-                self.model.get_placeholder(),
             )
             self._make_guess()
 
@@ -167,7 +156,7 @@ class HangmanController:
 
     def _evaluate_guess(self) -> None:
         guess_is_correct: bool = self.model.check_guess()
-        if guess_is_correct:
+        if guess_is_correct is True:
             self._correct_guess()
         else:
             self._incorrect_guess()
@@ -194,7 +183,7 @@ class HangmanController:
 
 
 def main() -> None:
-    controller = HangmanController()
+    controller: HangmanController = HangmanController()
     while True:
         controller.game_loop()
         if not controller.view.ask_play_again():

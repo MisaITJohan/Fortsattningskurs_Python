@@ -1,6 +1,5 @@
-# Denna vecka uppdaterar vi .load_words_from_file() till att använda pathlib
-# samt skapar en placeholder för en mer visuell upplevelse när man spelar.
-from pathlib import Path
+# Denna vecka gör vi inga ändringar i Hangman under lektionen.
+import os
 import random
 
 # Vi samlar våra konstanter här för att göra det lättare att konfigurera.
@@ -9,38 +8,32 @@ DEFAULT_MAX_INCORRECT_GUESSES = 5
 
 class HangmanGame:
 
-    def __init__(self, max_incorrect_guesses=DEFAULT_MAX_INCORRECT_GUESSES):
+    def __init__(self, wordlist_path=None, max_incorrect_guesses=DEFAULT_MAX_INCORRECT_GUESSES):
         self.possible_words = None
+        self.load_words_from_file(wordlist_path)
         self.max_incorrect_guesses = max_incorrect_guesses
         self.incorrect_guesses_count = 0
         self.secret_word = ""
         self.guessed_letters = set()
         self.current_guess = ""
         self.game_finished = False
-        self.custom_list_path = ""
+
 
     def setup(self):
         self.game_finished = False
         self.incorrect_guesses_count = 0
-        custom_list = input(f"Vill du ladda in en {"ny " if self.custom_list_path else ""}"
-                            f"ordlista? ja/NEJ (Lämna blankt för "
-                            f"nej.) ").casefold()
-        if custom_list == "ja".casefold():
-            self.load_words_from_file(input("Skriv in namnet på den fil som du vill ladda in: "))
-        else:
-            self.load_words_from_file()
         self.get_word_to_guess()
         if len(self.guessed_letters) > 0:
             self.guessed_letters.clear()
-    
+
     def load_words_from_file(self, target_path=None):
-        if target_path is None or not Path(target_path).exists():
-            target_path = Path("wordlist_creator/wordlist.txt")
-        
+        if target_path is None or not os.path.exists(target_path):
+            target_path = "wordlist.txt"
+
         with open(target_path, "r", encoding="utf-8") as file:
             # .strip() kan istället köras när ett ord väljs ut så sparar man
             # in mängder av anrop.
-            self.possible_words = [x.strip() for x in file.readlines()]
+            self.possible_words = [x.strip() for x in file]
 
     def get_word_to_guess(self):
         self.secret_word = random.choice(self.possible_words).lower()
@@ -54,51 +47,30 @@ class HangmanGame:
 
             print(f"Du har gissat fel {self.incorrect_guesses_count} gånger.")
         print(f"Du har {self.max_incorrect_guesses - self.incorrect_guesses_count} gissningar kvar.\n")
-        self.display_placeholder()
-
-    def display_placeholder(self):
-        placeholder = self.secret_word
-        for char in placeholder:
-            if char not in self.guessed_letters:
-                placeholder = placeholder.replace(char, "_")
-        print(f"Det hemliga ordet är: {placeholder}")
 
     def display_all_guesses(self):
         print("Du har gissat dessa bokstäver:",
               *sorted(list(self.guessed_letters)))
 
     def display_correct_guesses(self):
-        correct_guesses = sorted(
-            [x for x in self.guessed_letters if x in self.secret_word])
+        correct_guesses = sorted([x for x in self.guessed_letters if x in self.secret_word])
         if correct_guesses:
-            print("Av de gissade bokstäverna finns dessa i det hemliga ordet:",
-                  *correct_guesses)
+            print("Av de gissade bokstäverna finns dessa i det hemliga ordet:", *correct_guesses)
 
     def make_guess(self):
         guess = ""
-
-        while self.check_invalid(guess):
-            guess = input(
-                "Gissa en bokstav eller lämna tomt för att avsluta spelet: ").lower()
+        while guess in self.guessed_letters or len(guess) != 1:
+            guess = input("Gissa en bokstav eller lämna tomt för att avsluta spelet: ").lower()
             if not guess:
                 self.game_finished = True
                 return
         self.guessed_letters.add(guess)
         self.current_guess = guess
         check_correct = self.check_guess()
-        if check_correct:
+        if check_correct is True:
             self.correct_guess()
         else:
             self.incorrect_guess()
-
-    def check_invalid(self, guess):
-        previously_guessed = guess in self.guessed_letters
-        invalid_length = len(guess) != 1
-        is_not_letter = not guess.isalpha()
-
-        is_invalid = previously_guessed or invalid_length or is_not_letter
-
-        return is_invalid
 
     def check_guess(self):
         return self.current_guess in self.secret_word
@@ -138,7 +110,9 @@ class HangmanGame:
 
 
 def main():
-    game = HangmanGame()
+    wordlist_input = (input("Skriv in namnet på en egen ordlista, med .txt, eller lämna tomt: ")
+                      or None)
+    game = HangmanGame(wordlist_input)
     done = False
     while done != "":
         game.setup()

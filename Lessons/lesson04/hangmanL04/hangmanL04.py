@@ -1,4 +1,6 @@
-# Denna vecka gör vi inga ändringar i Hangman under lektionen.
+# Denna vecka uppdaterar vi vårt program att ha ett bättre programflöde.
+# Vi lägger till möjligheten att spela spelet flera gånger utan att behöva
+#   starta om hela programmet.
 
 import random
 from typing import Iterable
@@ -63,10 +65,6 @@ class HangmanModel:
     def guesses_remaining(self) -> int:
         return self.max_incorrect_guesses - self.incorrect_guesses_count
 
-    def get_correct_guesses(self) -> list[str]:
-        return sorted([x for x in self.guessed_letters
-                       if x in self.secret_word])
-
 
 # View-klassen hanterar allt som visas för spelaren och hanterar input
 class HangmanView:
@@ -79,24 +77,13 @@ class HangmanView:
                               guessed_letters: set[str],
                               incorrect_guesses_count: int,
                               guesses_remaining: int,
-                              correct_guesses = None,
     ) -> None:
         print("Det hemliga ordet är", word_length, "tecken långt.")
         if len(guessed_letters) > 0:
-            self.display_all_guesses(guessed_letters)
-            if correct_guesses is not None:
-                self.display_correct_guesses(correct_guesses)
+            print("Du har gissat dessa bokstäver:",
+                  *sorted(guessed_letters))
             print("Du har gissat fel", incorrect_guesses_count, "gånger.")
-        print("Du har", guesses_remaining, "gissningar kvar.\n")
-
-    def display_all_guesses(self, guessed_letters: Iterable[str]) -> None:
-        print("Du har gissat dessa bokstäver:",
-              *sorted(list(guessed_letters)))
-
-    def display_correct_guesses(self, correct_guesses: Iterable[str]) -> None:
-        if correct_guesses:
-            print("Av de gissade bokstäverna finns dessa i det hemliga ordet:",
-                  *correct_guesses)
+        print("Du har", guesses_remaining, "gissningar kvar.")
 
     def get_guess(self) -> str:
         guess: str = input(
@@ -136,7 +123,6 @@ class HangmanController:
                 self.model.guessed_letters,
                 self.model.incorrect_guesses_count,
                 self.model.guesses_remaining(),
-                self.model.get_correct_guesses(),
             )
             self._make_guess()
 
