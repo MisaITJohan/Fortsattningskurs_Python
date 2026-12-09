@@ -35,7 +35,7 @@ import os
 
 
 # Vi samlar våra konstanter här för att göra det lättare att konfigurera.
-DEFAULT_MAX_INCORRECT_GUESSES = 5
+DEFAULT_MAX_INCORRECT_GUESSES: int = 5
 
 # Konstanter för utseende och konfiguration av användargränssnittet
 COLORS = {
@@ -69,28 +69,30 @@ MESSAGES = {
 class HangmanModel:
     """En klass som hanterar spellogiken samt lagrar information om spelstatus."""
 
-    def __init__(self, max_incorrect_guesses=DEFAULT_MAX_INCORRECT_GUESSES):
-        self.possible_words = None
-        self.max_incorrect_guesses = max_incorrect_guesses
-        self.secret_word = ""
-        self.guessed_letters = set()
-        self.current_guess = ""
-        self.custom_list_path = ""
+    def __init__(self,
+                 max_incorrect_guesses: int = DEFAULT_MAX_INCORRECT_GUESSES,
+    ) -> None:
+        self.possible_words: list[str] | None = None
+        self.max_incorrect_guesses: int = max_incorrect_guesses
+        self.secret_word: str = ""
+        self.guessed_letters: set[str] = set()
+        self.current_guess: str = ""
+        self.custom_list_path: str = ""
         # Vi väntar med att starta omgången tills controllern anropar setup().
         self._setup(start_game=False)
 
-    def _setup(self, start_game=True):
-        self.game_finished = False
-        self.incorrect_guesses_count = 0
+    def _setup(self, start_game: bool = True) -> None:
+        self.game_is_finished: bool = False
+        self.incorrect_guesses_count: int = 0
         if start_game:
             self.get_word_to_guess()
             if len(self.guessed_letters) > 0:
                 self.guessed_letters.clear()
 
-    def setup(self):
+    def setup(self) -> None:
         self._setup()
 
-    def load_words_from_file(self, target_path=None):
+    def load_words_from_file(self, target_path: str | None = None):
         if target_path is None and not self.custom_list_path:
             target_path = Path("wordlist_creator/wordlist.txt")
         elif self.custom_list_path:
@@ -110,41 +112,41 @@ class HangmanModel:
                 file_to_open = Path(self.custom_list_path)
             return file_to_open, False
 
-    def get_word_to_guess(self):
+    def get_word_to_guess(self) -> None:
         self.secret_word: str = random.choice(self.possible_words).lower()
 
-    def check_guess(self):
+    def check_guess(self) -> bool:
         return self.current_guess in self.secret_word
 
-    def check_invalid(self, guess):
-        previously_guessed = guess in self.guessed_letters
-        invalid_length = len(guess) != 1
-        is_not_letter = not guess.isalpha()
+    def check_invalid(self, guess: str) -> bool:
+        previously_guessed: bool = guess in self.guessed_letters
+        invalid_length: bool = len(guess) != 1
+        is_not_letter: bool = not guess.isalpha()
 
-        is_invalid = previously_guessed or invalid_length or is_not_letter
+        is_invalid: bool = previously_guessed or invalid_length or is_not_letter
 
         return is_invalid
 
-    def check_game_won(self):
+    def check_game_won(self) -> bool:
         for letter in self.secret_word:
             if letter not in self.guessed_letters:
                 return False
         return True
 
-    def check_game_over(self):
+    def check_game_over(self) -> bool:
         if self.incorrect_guesses_count >= self.max_incorrect_guesses:
             return True
         return False
 
-    def guesses_remaining(self):
+    def guesses_remaining(self) -> int:
         return self.max_incorrect_guesses - self.incorrect_guesses_count
 
-    def get_correct_guesses(self):
+    def get_correct_guesses(self) -> list[str]:
         return sorted([x for x in self.guessed_letters
                        if x in self.secret_word])
 
-    def get_placeholder(self):
-        placeholder = self.secret_word
+    def get_placeholder(self) -> str:
+        placeholder: str = self.secret_word
         for char in placeholder:
             if char not in self.guessed_letters:
                 placeholder = placeholder.replace(char, "_")
@@ -157,7 +159,7 @@ class HangmanGUIView:
     """En klass som hanterar de synliga delarna av spelet via tkinter.
     Vyn ska inte behöva veta någonting om modellen."""
 
-    def __init__(self, master):
+    def __init__(self, master) -> None:
         self.master = master
         self.master.title(MESSAGES["title"])
         self.master.configure(bg=COLORS["background"])
@@ -166,13 +168,13 @@ class HangmanGUIView:
 
     # Metoder för att konfigurera GUI-elementen
 
-    def _create_widgets(self):
+    def _create_widgets(self) -> None:
         self._create_title_section()
         self._create_game_info_section()
         self._create_input_section()
         self._create_control_section()
 
-    def _create_title_section(self):
+    def _create_title_section(self) -> None:
         """Skapa titel-sektionen i användargränssnittet"""
         self.title_frame = tk.Frame(self.master, bg=COLORS["background"])
         self.title_frame.pack(pady=10)
@@ -185,7 +187,7 @@ class HangmanGUIView:
         )
         self.title_label.pack()
 
-    def _create_game_info_section(self):
+    def _create_game_info_section(self) -> None:
         """Skapa sektionen för att visa spelinformation"""
         self.info_frame = tk.Frame(self.master, bg=COLORS["background"])
         self.info_frame.pack(pady=10)
@@ -238,7 +240,7 @@ class HangmanGUIView:
             )
         self.message_label.pack(pady=10)
 
-    def _create_input_section(self):
+    def _create_input_section(self) -> None:
         """Skapa sektionen för användarinmatning"""
         self.input_frame = tk.Frame(self.master, bg=COLORS["background"])
         self.input_frame.pack(pady=10)
@@ -261,7 +263,7 @@ class HangmanGUIView:
             )
         self.guess_button.grid(row=0, column=2, padx=5)
 
-    def _create_control_section(self):
+    def _create_control_section(self) -> None:
         """Skapa sektionen för spelkontrollknappar"""
         self.control_frame = tk.Frame(self.master, bg=COLORS["background"])
         self.control_frame.pack(pady=20)
@@ -300,9 +302,14 @@ class HangmanGUIView:
 
     # Metoder som matchar konsol-vyns gränssnitt
 
-    def display_current_state(self, word_length, guessed_letters,
-                               incorrect_guesses_count, guesses_remaining,
-                               correct_guesses=None, placeholder=None):
+    def display_current_state(self,
+                              word_length: int,
+                              guessed_letters: set[str],
+                              incorrect_guesses_count: int,
+                              guesses_remaining: int,
+                              correct_guesses: list[str] | None = None,
+                              placeholder: str | None = None,
+    ) -> None:
         """Uppdatera alla visningselement med aktuellt spelläge"""
         self.word_length_label.config(
             text=f"Det hemliga ordet är {word_length} tecken långt.",
@@ -332,70 +339,71 @@ class HangmanGUIView:
         if placeholder is not None:
             self.display_placeholder(placeholder)
 
-    def display_placeholder(self, placeholder):
+    def display_placeholder(self, placeholder: str) -> None:
         """Uppdatera ordvisningen med platshållare"""
         self.word_display.config(text=" ".join(placeholder))
 
-    def display_correct_guess(self, letter):
+    def display_correct_guess(self, letter: str) -> None:
         self._show_message(
             f"{letter.upper()} finns i det hemliga ordet.", "success"
             )
 
-    def display_incorrect_guess(self, letter):
+    def display_incorrect_guess(self, letter: str) -> None:
         self._show_message(
             f"{letter.upper()} finns inte i det hemliga ordet.", "error"
             )
 
-    def display_game_won(self):
+    def display_game_won(self) -> None:
         self._show_message("Du vann!", "success")
 
-    def display_game_over(self):
+    def display_game_over(self) -> None:
         self._show_message("Game over!", "error")
 
-    def display_secret(self, secret_word):
+    def display_secret(self, secret_word: str) -> None:
         current_text = self.message_label.cget("text")
         combined = f"{current_text} Det hemliga ordet var {secret_word}."
         self.message_label.config(text=combined)
 
-    def display_file_not_found(self, fallback_path, custom_list_path):
+    def display_file_not_found(self, fallback_path,
+                               custom_list_path: str) -> None:
         self._show_message(
             f"Det finns ingen fil som heter det som skrevs in, "
             f"{'standardlistan' if not custom_list_path else custom_list_path}"
             f" används.", "error"
             )
 
-    def display_invalid_guess(self):
+    def display_invalid_guess(self) -> None:
         self._show_message(
             "Ogiltig gissning! Ange en bokstav som du inte har gissat tidigare.",
             "error"
             )
 
-    def display_game_ended(self):
+    def display_game_ended(self) -> None:
         self._show_message("Spelet avslutades.", "info")
 
-    def display_new_game(self):
+    def display_new_game(self) -> None:
         self._show_message("Nytt spel har startat!", "info")
 
-    def display_wordlist_info(self, filename):
+    def display_wordlist_info(self, filename: str) -> None:
         self.wordlist_label.config(
             text=MESSAGES["using_wordlist"].format(filename)
             )
 
-    def display_wordlist_loaded(self, word_count):
+    def display_wordlist_loaded(self, word_count: int) -> None:
         self._show_message(
             MESSAGES["wordlist_loaded"].format(word_count=word_count), "info"
             )
 
-    def display_default_wordlist(self):
+    def display_default_wordlist(self) -> None:
         self.wordlist_label.config(text="Använder standardordlista")
 
-    def get_guess(self):
+    def get_guess(self) -> str:
         """Hämta och rensa gissningen från inmatningsfältet"""
         guess = self.guess_entry.get().lower()
         self.guess_entry.delete(0, tk.END)
         return guess
 
-    def ask_load_wordlist(self, has_custom_list):
+    def ask_load_wordlist(self, has_custom_list: bool) -> str:
         """Öppna en fildialog för att låta användaren välja en egen ordfil.
         GUI-versionen av konsol-vyns ask_load_wordlist + ask_wordlist_path."""
         return filedialog.askopenfilename(
@@ -404,29 +412,32 @@ class HangmanGUIView:
             initialdir=os.getcwd()
         )
 
-    def focus_entry(self):
+    def focus_entry(self) -> None:
         """Sätt fokus på inmatningsfältet och töm det på text"""
         self.guess_entry.delete(0, tk.END)
         self.guess_entry.focus()
 
-    def bind_guess(self, callback):
+    def bind_guess(self, callback) -> None:
         """Koppla gissningsknappen och Enter-tangenten till en callback"""
         self.guess_button.config(command=callback)
         self.guess_entry.bind('<Return>', lambda event: callback())
 
-    def bind_new_game(self, callback):
+    def bind_new_game(self, callback) -> None:
         """Koppla nytt spel-knappen till en callback"""
         self.new_game_button.config(command=callback)
 
-    def bind_load_wordlist(self, callback):
+    def bind_load_wordlist(self, callback) -> None:
         """Koppla ladda ordlista-knappen till en callback"""
         self.load_wordlist_button.config(command=callback)
 
-    def bind_quit(self, callback):
+    def bind_quit(self, callback) -> None:
         """Koppla avsluta-knappen till en callback"""
         self.quit_button.config(command=callback)
 
-    def _show_message(self, message, message_type="info"):
+    def _show_message(self,
+                      message: str,
+                      message_type: str = "info",
+    ) -> None:
         """Visa ett meddelande med lämplig formatering"""
         self.message_label.config(text=message, fg=COLORS[message_type])
 
@@ -437,7 +448,7 @@ class HangmanGUIView:
 # _incorrect_guess) men anpassad för händelsestyrd GUI-interaktion.
 class HangmanController:
 
-    def __init__(self, root):
+    def __init__(self, root) -> None:
         self.model = HangmanModel()
         self.view = HangmanGUIView(root)
 
@@ -451,7 +462,7 @@ class HangmanController:
         self._initialize_wordlist()
         self._new_game()
 
-    def _initialize_wordlist(self):
+    def _initialize_wordlist(self) -> None:
         """Ladda standardordlistan vid uppstart"""
         file_to_open, success = self.model.load_words_from_file()
         if not success:
@@ -466,7 +477,7 @@ class HangmanController:
                 ]
                 self.view.display_default_wordlist()
 
-    def _handle_wordlist_loading(self):
+    def _handle_wordlist_loading(self) -> None:
         """Hantera laddning av en egen ordlista via fildialog"""
         file_path = self.view.ask_load_wordlist(
             bool(self.model.custom_list_path))
@@ -482,14 +493,14 @@ class HangmanController:
                 self.view.display_file_not_found(
                     file_to_open, self.model.custom_list_path)
 
-    def _new_game(self):
+    def _new_game(self) -> None:
         """Starta ett nytt spel"""
         self.model.setup()
         self._update_display()
         self.view.display_new_game()
         self.view.focus_entry()
 
-    def _update_display(self):
+    def _update_display(self) -> None:
         """Uppdatera vyn med aktuellt modellläge"""
         self.view.display_current_state(
             len(self.model.secret_word),
@@ -500,15 +511,15 @@ class HangmanController:
             self.model.get_placeholder(),
         )
 
-    def _make_guess(self):
+    def _make_guess(self) -> None:
         """Bearbeta en spelares gissning — samma logik som konsolversionen"""
-        if self.model.game_finished:
+        if self.model.game_is_finished:
             return
 
         guess = self.view.get_guess()
 
         if not guess:
-            self.model.game_finished = True
+            self.model.game_is_finished = True
             self.view.display_game_ended()
             return
 
@@ -522,34 +533,36 @@ class HangmanController:
         self._update_display()
         self.view.focus_entry()
 
-    def _register_guess(self, guess):
+    def _register_guess(self, guess: str) -> None:
         self.model.guessed_letters.add(guess)
         self.model.current_guess = guess
 
-    def _evaluate_guess(self):
-        guess_is_correct = self.model.check_guess()
+    def _evaluate_guess(self) -> None:
+        guess_is_correct: bool = self.model.check_guess()
         if guess_is_correct:
             self._correct_guess()
         else:
             self._incorrect_guess()
 
-    def _correct_guess(self):
+    def _correct_guess(self) -> None:
         self.view.display_correct_guess(self.model.current_guess)
         if self.model.check_game_won():
             self.view.display_game_won()
-            self.view.display_secret(self.model.secret_word)
-            self.model.game_finished = True
+            self.end_game()
 
-    def _incorrect_guess(self):
+    def _incorrect_guess(self) -> None:
         self.view.display_incorrect_guess(self.model.current_guess)
         self.model.incorrect_guesses_count += 1
         if self.model.check_game_over():
             self.view.display_game_over()
-            self.view.display_secret(self.model.secret_word)
-            self.model.game_finished = True
+            self.end_game()
+
+    def end_game(self) -> None:
+        self.view.display_secret(self.model.secret_word)
+        self.model.game_is_finished = True
 
 
-def main():
+def main() -> None:
     root = tk.Tk()
     root.configure(bg=COLORS["background"])
 
