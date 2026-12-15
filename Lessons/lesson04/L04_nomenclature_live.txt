@@ -24,21 +24,21 @@ Operator:
 			det till höger"
 
 		== är en operator som betyder "jämför om det till vänster är likvärdigt
-			med det som står till höger"
+			med det som är till höger"
 
 		= är en operator som betyder "tilldela namnet till vänster det värde som
 			är till höger"
 
-		is är en operator som kollar om det till vänster är exakt samma objekt som
-			det till höger
+		is är en operator som kollar om det till vänster är exakt samma objekt
+			som det till höger
 
 		() är operatorer som meddelar prioritet
 			(1 + 2) * 2 och 1 + 2 * 2 ger olika resultat på grund av prioritering
 
 
-	En intressant sak man kan göra är att ändra hur objekt reagerar på operatorer
+	En intressant sak man kan göra är att ändra på hur objekt reagerar på operatorer
 		genom att använda sig av särskilda metoder.
-	t.ex:
+	T.ex:
 		.__add__(), .__gt__() och .__mul__()
 
 Jämförelseoperator
@@ -54,6 +54,6 @@ Truthy och Falsy
 		"False" är "Falsy".
 	T.ex:
 		En lista som innehåller element tolkas som True medans en tom lista
-			tolkas som False. Det gäller även om listan bara innehåller värden
+			tolkas som False. Detta gäller även om listan bara innehåller värden
 			som är Falsy. Detta gäller för de flesta samlingar (alla inbyggda är
 			så).

@@ -2,10 +2,11 @@
 
 my_list: list[int] = [1, 2, 3, 4, 5, 6, 7]
 
-# my_second_list = []
+# my_second_list: list = []
 # for x in my_list:
 #     my_second_list.append(x)
 # print(my_second_list)
+
 
 # Nedanstående kod är både snabbare, kortare och tydligare.
 my_second_list: list[int] = [x for x in my_list]
@@ -15,18 +16,18 @@ print(my_second_list)
 my_third_list: list[int] = [x for x in range(10)]
 print(my_third_list)
 
-my_fourth_list: list[int] = [x for x in [1, 2, 3, 4, 5]]
+my_forth_list: list[int] = [x for x in [1, 2, 3, 4, 5, 6, 7]]
 
 
 # I de fall där man ska ha en exakt kopia av en lista finns det bättre sätt att
 #   göra det på, men dessa fungerar inte i alla situationer där man kan
 #   använda comprehensions.
 
-# my_second_list = my_list[:]
-# my_second_list = my_list.copy()
+# my_second_list: list[int] = my_list[:]
+# my_second_list: list[int] = my_list.copy()
 
 
-# Dictionary comprehensions ser nästan likadana ut.
+# Dictionary comprehensions ser nästa likadana ut.
 my_square_dict: dict[int, int] = {x:x**2 for x in range(1, 11)}
 print(my_square_dict)
 

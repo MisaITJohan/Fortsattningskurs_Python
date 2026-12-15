@@ -15,6 +15,6 @@ if x == 43 or true:
 if x == 42 or false:
     print("Vår bool är inte sann men x är 42")
 
-# Eftersom den ena sidan är Falsy så stämmer inte följande
+# Eftersom den ena sidan är Falsy så körs inte print()
 if x == 42 and false:
-    print("Detta kommer inte att skrivas ut")
+    print("Detta kommer inte skrivas ut")

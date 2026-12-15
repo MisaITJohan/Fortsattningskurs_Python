@@ -5,14 +5,14 @@ x: int = 42
 false: bool = False
 true: bool = True
 
-if x == 42 and true:  # I grundkursen hade jag skrivit true_bool == True
+if x == 42 and true:  # I grundkursen hade jag skrivit true == True
     print("x är 42 och vår bool är sann")
 
-if x == 42 and false is False:  # I grundkursen hade jag skrivit false_bool == False
+if x == 42 and false is False:  # I grundkursen hade jag skrivit false == False
     print("x är 42 och vår bool är falsk")
 
 if x == 42 and false:
     print("Detta kommer inte att skrivas ut")
 
-if x == 42 and not true:
+if x == 42 and not True:
     print("Detta kommer inte att skrivas ut")

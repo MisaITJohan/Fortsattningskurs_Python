@@ -2,11 +2,12 @@ Nomenklatur för lektion 4:
 
 List comprehension:
 
-	En term som saknar ordentlig svensk översättning. Direkt översatt blir det "listförståelse"
-		men det är nonsens.
-	Jag har sett termen "listbyggare" användas, men jag kommer att använda termen comprehension.
-	Man kan även ha "set comprehension" och "dict comprehension", de fungerar i grunden likadant
-		men resulterar i set respektive dicts.
+	En term som saknar ordentlig svensk översättning. Direkt översatt blir det
+		"listförståelse" men det är nonsens.
+	Jag har sett termen "listbyggare" användas, men jag kommer att använda
+		termen comprehension.
+	Man kan även ha "set comprehension" och "dict comprehension", de fungerar
+		i grunden likadant men resulterar i set respektive dict.
 	Vad det är går vi igenom strax.
 
 Operator:
@@ -28,7 +29,7 @@ Operator:
 		= är en operator som betyder "tilldela namnet till vänster det värde som
 			är till höger"
 
-		is är en operator som kollar om det till vänster är exakt samma sak som
+		is är en operator som kollar om det till vänster är exakt samma objekt som
 			det till höger
 
 		() är operatorer som meddelar prioritet
@@ -43,10 +44,9 @@ Operator:
 Jämförelseoperator
 
 	En operator som jämför om två saker uppfyller ett särskilt krav. Vilket
-		krav detta är beror på vilken operator man använder. Om kravet stämmer så
-		får man tillbaka ett "True", annars får man "False".
-	De som vi använde under grundkursen var ==, <, >, <=, >=. Vissa omgångar
-		går jag också igenom !=.
+		krav detta är beror på vilken operator man använder. Om kravet stämmer
+		så får man tillbaka ett "True", annars får man "False".
+	De som vi använde under grundkursen var ==, <, >, <=, >= och !=.
 
 Truthy och Falsy
 
